@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9ca">
+  <title>Résumé — Daniel Efrem</title>
+  <meta name="description" content="Résumé of Daniel Efrem, a computer science student focused on human-centered AI, local-first software, and accessible interfaces.">
+  <meta name="author" content="Daniel Efrem">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://danielefrem.github.io/resume.html">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237b9268'/%3E%3Ccircle cx='50' cy='50' r='21' fill='%23f2f098'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .resume-page {
+      min-height: 100vh;
+      padding: clamp(1.5rem, 5vw, 4rem) 0;
+    }
+
+    .resume-wrap {
+      width: min(900px, calc(100% - var(--pad) * 2));
+      margin-inline: auto;
+    }
+
+    .resume-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .resume-back {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .resume-back:hover {
+      color: var(--moss-deep);
+    }
+
+    .resume-actions {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .resume-sheet {
+      padding: clamp(1.5rem, 5vw, 4rem);
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      box-shadow: 0 30px 80px -50px rgba(35, 42, 28, 0.5);
+    }
+
+    .r-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .r-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .r-head h1 em {
+      color: var(--moss-deep);
+      font-style: italic;
+    }
+
+    .r-role {
+      margin-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--moss-deep);
+    }
+
+    .r-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+
+    .r-contact a {
+      text-decoration: none;
+    }
+
+    .r-contact a:hover {
+      color: var(--moss-deep);
+    }
+
+    .r-section {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr);
+      gap: 1rem 2rem;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .r-section:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .r-section > h2 {
+      padding-top: 0.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--moss-deep);
+    }
+
+    .r-body p {
+      color: var(--ink-soft);
+    }
+
+    .r-item + .r-item {
+      margin-top: 1.3rem;
+    }
+
+    .r-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.2rem 1rem;
+    }
+
+    .r-item-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .r-item-head span {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .r-org {
+      margin: 0.15rem 0 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--moss-deep);
+    }
+
+    .r-body ul {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .r-body li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .r-body li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--sage);
+    }
+
+    .r-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .r-skills span {
+      padding: 0.28rem 0.65rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 640px) {
+      .r-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .r-contact {
+        text-align: left;
+      }
+
+      .r-section {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+    }
+
+    @media print {
+      @page {
+        margin: 16mm;
+      }
+
+      body {
+        background: #fff;
+        color: #111;
+        font-size: 10.5pt;
+      }
+
+      .resume-page {
+        padding: 0;
+      }
+
+      .resume-wrap {
+        width: 100%;
+      }
+
+      .resume-top {
+        display: none;
+      }
+
+      .resume-sheet {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: #fff;
+      }
+
+      .r-head,
+      .r-section {
+        border-color: #ccc;
+      }
+
+      .r-head h1 em,
+      .r-role,
+      .r-section > h2,
+      .r-org {
+        color: #333;
+      }
+
+      .r-body p,
+      .r-body li,
+      .r-item-head span {
+        color: #222;
+      }
+
+      .r-section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="resume-page">
+    <div class="resume-wrap">
+      <div class="resume-top">
+        <a class="resume-back" href="index.html">← Back to portfolio</a>
+        <div class="resume-actions">
+          <button class="btn btn-primary" type="button" onclick="window.print()">Print / save PDF <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+
+      <article class="resume-sheet">
+        <header class="r-head">
+          <div>
+            <h1>Daniel <em>Efrem</em></h1>
+            <p class="r-role">Computer Science Student · Builder</p>
+          </div>
+          <div class="r-contact">
+            <a href="mailto:hello@danielefrem.dev">hello@danielefrem.dev</a>
+            <a href="https://github.com/danielefrem" target="_blank" rel="noopener">github.com/danielefrem</a>
+            <a href="https://linkedin.com/in/danielefrem" target="_blank" rel="noopener">linkedin.com/in/danielefrem</a>
+            <span>Open to Summer 2027 internships</span>
+          </div>
+        </header>
+
+        <section class="r-section">
+          <h2>Summary</h2>
+          <div class="r-body">
+            <p>
+              Third-year computer science student focused on human-centered AI, local-first software,
+              and accessible interfaces. Comfortable across the stack — from training small models to
+              shipping polished front ends. Looking for a Summer 2027 internship where design and
+              systems meet.
+            </p>
+          </div>
+        </section>
+
+        <section class="r-section">
+          <h2>Education</h2>
+          <div class="r-body">
+            <div class="r-item">
+              <div class="r-item-head">
+                <h3>B.S. Computer Science</h3>
+                <span>Expected 2028</span>
+              </div>
+              <p class="r-org">Computer Science Department · Minor in Human-Computer Interaction</p>
+              <ul>
+                <li>Coursework: Data Structures, Algorithms, Machine Learning, HCI, Operating Systems, Databases.</li>
+                <li>Teaching assistant for Data Structures; undergraduate researcher in the HCI Lab.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="r-section">
+          <h2>Experience</h2>
+          <div class="r-body">
+            <div class="r-item">
+              <div class="r-item-head">
+                <h3>Software Engineering Intern</h3>
+                <span>Summer 2026</span>
+              </div>
+              <p class="r-org">Verdant Labs</p>
+              <ul>
+                <li>Built an offline-first dashboard for field researchers, cutting sync time by 40%.</li>
+                <li>Designed a conflict-resolution model for low-bandwidth data collection.</li>
+              </ul>
+            </div>
+
+            <div class="r-item">
+              <div class="r-item-head">
+                <h3>Undergraduate Researcher</h3>
+                <span>2025 — Present</span>
+              </div>
+              <p class="r-org">HCI Lab</p>
+              <ul>
+                <li>Co-authored a CHI Late-Breaking Work on screen-reader navigation of data visualizations.</li>
+                <li>Ran usability studies and built the accessible charting prototypes used in the study.</li>
+              </ul>
+            </div>
+
+            <div class="r-item">
+              <div class="r-item-head">
+                <h3>Teaching Assistant, Data Structures</h3>
+                <span>2025</span>
+              </div>
+              <p class="r-org">Computer Science Department</p>
+              <ul>
+                <li>Led weekly labs for 60 students and wrote the autograder used for assignments.</li>
+                <li>Held office hours focused on debugging and asymptotic analysis.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="r-section">
+          <h2>Projects</h2>
+          <div class="r-body">
+            <div class="r-item">
+              <div class="r-item-head">
+                <h3>Fernway</h3>
+                <span>Swift · MapKit</span>
+              </div>
+              <p class="r-org">Accessibility-first campus navigation</p>
+              <p>Routes around stairs, construction, and crowds with a screen-reader-first interface.</p>
+            </div>
+            <div class="r-item">
+              <div class="r-item-head">
+                <h3>Lumen</h3>
+                <span>Python · PyTorch</span>
+              </div>
+              <p class="r-org">On-device focus model</p>
+              <p>Learns focus patterns from a low-cost wearable and nudges users before burnout.</p>
+            </div>
+            <div class="r-item">
+              <div class="r-item-head">
+                <h3>Paper Trail</h3>
+                <span>TypeScript · Yjs</span>
+              </div>
+              <p class="r-org">Local-first collaborative notes</p>
+              <p>CRDT-based sync that works offline and merges cleanly when you reconnect.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="r-section">
+          <h2>Skills</h2>
+          <div class="r-body">
+            <div class="r-skills">
+              <span>TypeScript</span><span>Python</span><span>Swift</span><span>Java</span><span>SQL</span>
+              <span>React</span><span>Svelte</span><span>Next.js</span><span>PyTorch</span><span>FastAPI</span>
+              <span>Git</span><span>Figma</span><span>Postgres</span><span>Docker</span><span>Vercel</span>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

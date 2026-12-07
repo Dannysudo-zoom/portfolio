@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9ca">
+  <title>Work — Daniel Efrem</title>
+  <meta name="description" content="Selected software projects by Daniel Efrem: accessible campus navigation, an on-device focus model, local-first notes, and a creative coding playground for kids.">
+  <meta name="author" content="Daniel Efrem">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://danielefrem.github.io/work.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daniel Efrem">
+  <meta property="og:title" content="Work — Daniel Efrem">
+  <meta property="og:description" content="Four builds: accessible navigation, on-device ML, local-first notes, and creative coding for kids.">
+  <meta property="og:url" content="https://danielefrem.github.io/work.html">
+  <meta property="og:image" content="https://danielefrem.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237b9268'/%3E%3Ccircle cx='50' cy='50' r='21' fill='%23f2f098'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .case-page {
+      padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 7rem);
+    }
+
+    .case-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .case-back {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .case-back:hover {
+      color: var(--moss-deep);
+    }
+
+    .case-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+      gap: clamp(1.5rem, 5vw, 5rem);
+      align-items: end;
+      padding-bottom: clamp(2rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .case-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+    }
+
+    .case-hero h1 em {
+      color: var(--moss-deep);
+      font-style: italic;
+    }
+
+    .case-intro {
+      max-width: 38ch;
+      padding-bottom: 0.6rem;
+      color: var(--ink-soft);
+    }
+
+    .case {
+      display: grid;
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: clamp(1rem, 3vw, 3rem);
+      padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .case-num {
+      padding-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--moss-deep);
+    }
+
+    .case-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .case-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      letter-spacing: -0.04em;
+    }
+
+    .case-year {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+    }
+
+    .case-lede {
+      max-width: 56ch;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.6rem);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .case-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      margin-top: 1.4rem;
+    }
+
+    .case-body p {
+      max-width: 58ch;
+      color: var(--ink-soft);
+    }
+
+    .case-body p + p {
+      margin-top: 1rem;
+    }
+
+    .case-meta {
+      display: grid;
+      align-content: start;
+      gap: 0.9rem;
+      padding: 1.2rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+
+    .case-meta div {
+      display: grid;
+      gap: 0.15rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px dotted var(--line-strong);
+    }
+
+    .case-meta div:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .case-meta dt {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--moss-deep);
+    }
+
+    .case-meta dd {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .case-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.3rem;
+    }
+
+    .case-highlights span {
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .case-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-top: clamp(2rem, 5vw, 4rem);
+    }
+
+    .case-foot p {
+      max-width: 40ch;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 900px) {
+      .case-hero,
+      .case-body {
+        grid-template-columns: 1fr;
+      }
+
+      .case {
+        grid-template-columns: 1fr;
+      }
+
+      .case-num {
+        padding-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="case-page">
+    <div class="container">
+      <div class="case-top">
+        <a class="case-back" href="index.html">← Back to portfolio</a>
+        <a class="case-back" href="index.html#contact">Start a conversation ↗</a>
+      </div>
+
+      <header class="case-hero">
+        <div>
+          <p class="eyebrow">Selected work / 2024 — 2026</p>
+          <h1>Field notes<br>from four <em>builds.</em></h1>
+        </div>
+        <p class="case-intro">
+          A closer look at the problems, the decisions, and the parts that broke.
+          Each project started as a small question I couldn't stop turning over.
+        </p>
+      </header>
+
+      <article class="case" id="fernway">
+        <span class="case-num">01</span>
+        <div>
+          <div class="case-head">
+            <h2>Fernway</h2>
+            <span class="case-year">2026</span>
+          </div>
+          <p class="case-lede">Campus navigation that routes around the paths people can actually take.</p>
+
+          <div class="case-body">
+            <div>
+              <p>
+                Most campus maps optimize for the shortest path. Fernway optimizes for the path you can
+                actually take. It started with a question from a friend who uses a wheelchair: why does
+                every route assume stairs are optional?
+              </p>
+              <p>
+                I built the routing graph from open map data, added penalties for stairs, construction,
+                and crowded corridors, and designed the interface to speak the route out loud before you
+                move. The screen-reader flow became the primary flow, not a checkbox at the end.
+              </p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>Role</dt><dd>Product design, iOS</dd></div>
+              <div><dt>Stack</dt><dd>Swift, MapKit, CoreLocation</dd></div>
+              <div><dt>Context</dt><dd>Campus accessibility</dd></div>
+            </dl>
+          </div>
+
+          <div class="case-highlights">
+            <span>VoiceOver-first routing</span>
+            <span>40% fewer backtracking events</span>
+            <span>Crowdsourced construction reports</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" id="lumen">
+        <span class="case-num">02</span>
+        <div>
+          <div class="case-head">
+            <h2>Lumen</h2>
+            <span class="case-year">2025</span>
+          </div>
+          <p class="case-lede">A tiny on-device model that notices the shape of your focus before you do.</p>
+
+          <div class="case-body">
+            <div>
+              <p>
+                Lumen has a narrow job: learn from heart-rate variability and session length, then send
+                one gentle nudge — never a dashboard of guilt. Everything runs locally, so the model can
+                be personal without being creepy.
+              </p>
+              <p>
+                The hard part wasn't the model. It was making the data pipeline boring, private, and
+                cheap enough to run on a used phone. I shipped the inference path, the FastAPI service
+                for experimentation, and the study kit we used for a three-week pilot.
+              </p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>Role</dt><dd>ML, backend</dd></div>
+              <div><dt>Stack</dt><dd>Python, PyTorch, FastAPI</dd></div>
+              <div><dt>Context</dt><dd>Student wellbeing</dd></div>
+            </dl>
+          </div>
+
+          <div class="case-highlights">
+            <span>12ms on-device inference</span>
+            <span>No raw data leaves the device</span>
+            <span>18-person pilot</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" id="paper-trail">
+        <span class="case-num">03</span>
+        <div>
+          <div class="case-head">
+            <h2>Paper Trail</h2>
+            <span class="case-year">2025</span>
+          </div>
+          <p class="case-lede">Local-first notes that treat the network as an optional accelerant.</p>
+
+          <div class="case-body">
+            <div>
+              <p>
+                Paper Trail began on a flight with no Wi-Fi. Two people, one document, zero cloud.
+                The goal was an editor that kept working when the connection didn't, then merged
+                cleanly when it came back.
+              </p>
+              <p>
+                Under the hood it's a CRDT document with a small sync protocol. On top it's a quiet
+                editor that shows presence without stealing focus. The offline case is not an error
+                state; it's the default.
+              </p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>Role</dt><dd>Frontend, sync</dd></div>
+              <div><dt>Stack</dt><dd>TypeScript, Yjs, Svelte</dd></div>
+              <div><dt>Context</dt><dd>Local-first collaboration</dd></div>
+            </dl>
+          </div>
+
+          <div class="case-highlights">
+            <span>Conflict-free merges</span>
+            <span>Full offline editing</span>
+            <span>8kb initial JS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" id="sprout">
+        <span class="case-num">04</span>
+        <div>
+          <div class="case-head">
+            <h2>Sprout</h2>
+            <span class="case-year">2024</span>
+          </div>
+          <p class="case-lede">A visual playground that teaches loops and variables by composing tiny songs.</p>
+
+          <div class="case-body">
+            <div>
+              <p>
+                Drag a block, hear a note. Repeat it, hear a pattern. Change a variable, hear the
+                pattern change. Sprout makes abstraction audible before it becomes academic.
+              </p>
+              <p>
+                I designed the block language, built the Web Audio engine, and tested it with a
+                classroom of nine-year-olds. The best feedback was a student asking whether she could
+                make the song "more weird." That's the whole point.
+              </p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>Role</dt><dd>Design, frontend</dd></div>
+              <div><dt>Stack</dt><dd>React, Web Audio, Canvas</dd></div>
+              <div><dt>Context</dt><dd>Creative education</dd></div>
+            </dl>
+          </div>
+
+          <div class="case-highlights">
+            <span>200+ classroom plays</span>
+            <span>Zero install</span>
+            <span>Keyboard accessible</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="case-foot">
+        <p>Want the longer version, the code, or the postmortem? I'm happy to walk through any of these.</p>
+        <a class="btn btn-primary" href="index.html#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
