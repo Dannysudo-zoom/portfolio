@@ -3,62 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf9ca">
+  <meta name="theme-color" content="#0a1410">
   <title>Résumé — Daniel Efrem</title>
   <meta name="description" content="Résumé of Daniel Efrem, a computer science student focused on human-centered AI, local-first software, and accessible interfaces.">
   <meta name="author" content="Daniel Efrem">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://danielefrem.github.io/resume.html">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237b9268'/%3E%3Ccircle cx='50' cy='50' r='21' fill='%23f2f098'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a1410'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%239cb687'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23f2f098'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <style>
     .resume-page {
-      min-height: 100vh;
-      padding: clamp(1.5rem, 5vw, 4rem) 0;
+      position: relative;
+      z-index: 2;
+      padding: clamp(1.5rem, 4vw, 3.5rem) 0;
     }
 
     .resume-wrap {
-      width: min(900px, calc(100% - var(--pad) * 2));
+      width: min(920px, 100%);
       margin-inline: auto;
+      padding: 0 var(--pad);
     }
 
     .resume-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.6rem;
     }
 
     .resume-back {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
+      font-size: 0.56rem;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      text-decoration: none;
+      color: var(--muted);
     }
 
     .resume-back:hover {
-      color: var(--moss-deep);
-    }
-
-    .resume-actions {
-      display: flex;
-      gap: 0.6rem;
+      color: var(--butter);
     }
 
     .resume-sheet {
-      padding: clamp(1.5rem, 5vw, 4rem);
-      background: var(--paper);
+      padding: clamp(1.6rem, 5vw, 3.6rem);
       border: 1px solid var(--line-strong);
-      border-radius: 24px;
-      box-shadow: 0 30px 80px -50px rgba(35, 42, 28, 0.5);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.025);
+      box-shadow: 0 40px 90px -60px rgba(0, 0, 0, 0.9);
     }
 
     .r-head {
@@ -67,29 +65,26 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 1rem 2rem;
-      padding-bottom: 1.6rem;
+      padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--line-strong);
     }
 
     .r-head h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 6vw, 4.2rem);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
+      margin: 0;
+      font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--text-strong);
     }
 
-    .r-head h1 em {
-      color: var(--moss-deep);
-      font-style: italic;
-    }
-
-    .r-role {
-      margin-top: 0.5rem;
+    .r-head .r-role {
+      margin: 0.6rem 0 0;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
+      font-size: 0.56rem;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--moss-deep);
+      color: var(--sage);
     }
 
     .r-contact {
@@ -97,24 +92,25 @@
       flex-direction: column;
       gap: 0.25rem;
       font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.04em;
+      font-size: 0.58rem;
+      letter-spacing: 0.03em;
       text-align: right;
-    }
-
-    .r-contact a {
-      text-decoration: none;
+      color: var(--muted);
     }
 
     .r-contact a:hover {
-      color: var(--moss-deep);
+      color: var(--butter);
+    }
+
+    .r-contact span {
+      color: var(--faint);
     }
 
     .r-section {
       display: grid;
-      grid-template-columns: 130px minmax(0, 1fr);
-      gap: 1rem 2rem;
-      padding: 1.6rem 0;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 0.9rem 2rem;
+      padding: 1.4rem 0;
       border-bottom: 1px solid var(--line);
     }
 
@@ -124,20 +120,23 @@
     }
 
     .r-section > h2 {
-      padding-top: 0.2rem;
+      margin: 0;
+      padding-top: 0.15rem;
       font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
+      font-size: 0.52rem;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--moss-deep);
+      color: var(--sage);
     }
 
     .r-body p {
-      color: var(--ink-soft);
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     .r-item + .r-item {
-      margin-top: 1.3rem;
+      margin-top: 1.1rem;
     }
 
     .r-item-head {
@@ -149,62 +148,77 @@
     }
 
     .r-item-head h3 {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-strong);
     }
 
     .r-item-head span {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.5rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--faint);
     }
 
     .r-org {
-      margin: 0.15rem 0 0.45rem;
+      margin: 0.1rem 0 0.4rem;
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.5rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--moss-deep);
+      color: var(--sage);
     }
 
     .r-body ul {
       display: grid;
-      gap: 0.35rem;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
     .r-body li {
       position: relative;
-      padding-left: 1rem;
-      font-size: 0.92rem;
-      color: var(--ink-soft);
+      padding-left: 0.9rem;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .r-body li::before {
-      content: "—";
+      content: "";
       position: absolute;
       left: 0;
-      color: var(--sage);
+      top: 0.6em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--moss);
     }
 
     .r-skills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.3rem;
     }
 
     .r-skills span {
-      padding: 0.28rem 0.65rem;
-      border: 1px solid var(--line-strong);
+      padding: 0.24rem 0.55rem;
+      border: 1px solid rgba(156, 182, 135, 0.22);
       border-radius: 999px;
+      background: rgba(156, 182, 135, 0.09);
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.5rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--sage);
+    }
+
+    .r-actions {
+      display: flex;
+      gap: 0.5rem;
     }
 
     @media (max-width: 640px) {
@@ -219,19 +233,26 @@
 
       .r-section {
         grid-template-columns: 1fr;
-        gap: 0.6rem;
+        gap: 0.5rem;
       }
     }
 
     @media print {
       @page {
-        margin: 16mm;
+        margin: 15mm;
       }
 
       body {
-        background: #fff;
-        color: #111;
+        background: #fff !important;
+        color: #111 !important;
         font-size: 10.5pt;
+      }
+
+      .grain,
+      .spotlight,
+      .resume-top,
+      .site-footer {
+        display: none !important;
       }
 
       .resume-page {
@@ -240,10 +261,7 @@
 
       .resume-wrap {
         width: 100%;
-      }
-
-      .resume-top {
-        display: none;
+        padding: 0;
       }
 
       .resume-sheet {
@@ -259,31 +277,46 @@
         border-color: #ccc;
       }
 
-      .r-head h1 em,
-      .r-role,
-      .r-section > h2,
-      .r-org {
-        color: #333;
+      .r-head h1,
+      .r-item-head h3 {
+        color: #111;
       }
 
+      .r-head .r-role,
+      .r-section > h2,
+      .r-org,
+      .r-contact,
       .r-body p,
       .r-body li,
       .r-item-head span {
-        color: #222;
+        color: #333;
       }
 
       .r-section {
         break-inside: avoid;
       }
+
+      .r-body li::before {
+        background: #555;
+      }
+
+      .r-skills span {
+        border-color: #bbb;
+        color: #333;
+        background: #f4f4f4;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
   <main class="resume-page">
     <div class="resume-wrap">
       <div class="resume-top">
         <a class="resume-back" href="index.html">← Back to portfolio</a>
-        <div class="resume-actions">
+        <div class="r-actions">
           <button class="btn btn-primary" type="button" onclick="window.print()">Print / save PDF <span aria-hidden="true">↗</span></button>
         </div>
       </div>
@@ -291,8 +324,8 @@
       <article class="resume-sheet">
         <header class="r-head">
           <div>
-            <h1>Daniel <em>Efrem</em></h1>
-            <p class="r-role">Computer Science Student · Builder</p>
+            <h1>Daniel Efrem</h1>
+            <p class="r-role">Computer Science Student · Software Engineer</p>
           </div>
           <div class="r-contact">
             <a href="mailto:hello@danielefrem.dev">hello@danielefrem.dev</a>

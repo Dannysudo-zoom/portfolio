@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf9ca">
-  <title>Daniel Efrem — Computer Science Student &amp; Builder</title>
-  <meta name="description" content="Daniel Efrem is a computer science student building human-centered tools at the seam of design and systems: local-first apps, accessible interfaces, and small on-device models.">
+  <meta name="theme-color" content="#0a1410">
+  <title>Daniel Efrem — Computer Science Student &amp; Software Engineer</title>
+  <meta name="description" content="Daniel Efrem is a computer science student building accessible, human-centered software: local-first apps, thoughtful interfaces, and small on-device models.">
   <meta name="author" content="Daniel Efrem">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
@@ -16,18 +16,25 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Daniel Efrem">
-  <meta property="og:title" content="Daniel Efrem — Computer Science Student &amp; Builder">
-  <meta property="og:description" content="Human-centered tools, local-first software, and interfaces with a little soul.">
+  <meta property="og:title" content="Daniel Efrem — Computer Science Student &amp; Software Engineer">
+  <meta property="og:description" content="Accessible, human-centered software at the seam of design and systems.">
   <meta property="og:url" content="https://danielefrem.github.io/">
   <meta property="og:image" content="https://danielefrem.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Daniel Efrem — computer science student and builder">
+  <meta property="og:image:alt" content="Daniel Efrem — computer science student and software engineer">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Daniel Efrem — Computer Science Student &amp; Builder">
-  <meta name="twitter:description" content="Human-centered tools, local-first software, and interfaces with a little soul.">
+  <meta name="twitter:title" content="Daniel Efrem — Computer Science Student &amp; Software Engineer">
+  <meta name="twitter:description" content="Accessible, human-centered software at the seam of design and systems.">
   <meta name="twitter:image" content="https://danielefrem.github.io/og-image.png">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a1410'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%239cb687'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23f2f098'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
   {
@@ -36,14 +43,19 @@
     "name": "Daniel Efrem",
     "url": "https://danielefrem.github.io/",
     "image": "https://danielefrem.github.io/og-image.png",
-    "jobTitle": "Computer Science Student",
-    "description": "Computer science student building human-centered tools, local-first software, and accessible interfaces.",
+    "jobTitle": "Computer Science Student & Software Engineer",
+    "description": "Computer science student building accessible, human-centered software: local-first apps, thoughtful interfaces, and small on-device models.",
+    "email": "mailto:hello@danielefrem.dev",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Computer Science Department"
+    },
     "knowsAbout": [
       "Software Engineering",
       "Human-Computer Interaction",
-      "Applied Machine Learning",
       "Accessibility",
-      "Local-first Software"
+      "Local-first software",
+      "Machine Learning"
     ],
     "sameAs": [
       "https://github.com/danielefrem",
@@ -52,16 +64,6 @@
   }
   </script>
 
-  <!-- Search Console: the deploy workflow injects google-site-verification when the GOOGLE_SITE_VERIFICATION repository variable is set. -->
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237b9268'/%3E%3Ccircle cx='50' cy='50' r='21' fill='%23f2f098'/%3E%3C/svg%3E">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
-
   <noscript>
     <style>
       .reveal { opacity: 1; transform: none; }
@@ -69,499 +71,220 @@
   </noscript>
 </head>
 <body>
-  <a class="skip-link" href="#work">Skip to selected work</a>
-
+  <a class="skip" href="#content">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="spotlight" aria-hidden="true"></div>
 
-  <header class="nav" id="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="Daniel Efrem — home">daniel<span aria-hidden="true">✳</span></a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#work" data-nav>Work</a>
-        <a href="#about" data-nav>About</a>
-        <a href="#toolbox" data-nav>Toolbox</a>
-        <a href="#path" data-nav>Path</a>
-      </nav>
-      <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+  <div class="shell">
+    <header class="sidebar">
+      <div>
+        <p class="status"><span class="dot" aria-hidden="true"></span> Open to Summer 2027 internships</p>
 
-  <main>
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-meta reveal">
-            <span class="status"><i aria-hidden="true"></i> Open to Summer 2027 internships</span>
-            <span class="coords">B.S. Computer Science · 2028</span>
-          </div>
+        <div class="identity">
+          <h1><a href="#about">Daniel Efrem</a></h1>
+          <p class="role">Computer Science Student · Software Engineer</p>
+          <p class="tagline">I build accessible, human-centered software at the seam of design and systems.</p>
+        </div>
 
-          <p class="hero-name reveal" style="--d:.03s">Daniel Efrem <span>— computer science student</span></p>
+        <nav class="nav" aria-label="Sections">
+          <a href="#about" data-nav><span class="bar" aria-hidden="true"></span>About</a>
+          <a href="#experience" data-nav><span class="bar" aria-hidden="true"></span>Experience</a>
+          <a href="#projects" data-nav><span class="bar" aria-hidden="true"></span>Projects</a>
+          <a href="#toolbox" data-nav><span class="bar" aria-hidden="true"></span>Toolbox</a>
+          <a href="#contact" data-nav><span class="bar" aria-hidden="true"></span>Contact</a>
+        </nav>
+      </div>
 
-          <h1 class="hero-title reveal" style="--d:.06s">
-            Software<br>that feels<br><em>alive.</em>
-          </h1>
+      <div class="side-bottom">
+        <div class="socials">
+          <a href="https://github.com/danielefrem" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/danielefrem" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.7 22 14.1V21h-4v-6.1c0-1.45-.03-3.3-2-3.3-2 0-2.3 1.57-2.3 3.2V21H9V9Z"/></svg>
+          </a>
+          <a href="mailto:hello@danielefrem.dev" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </div>
+        <a class="resume-link" href="resume.html">Résumé ↗</a>
+      </div>
+    </header>
 
-          <div class="hero-foot reveal" style="--d:.12s">
+    <main id="content" class="content">
+      <!-- ABOUT -->
+      <section id="about" class="section">
+        <p class="eyebrow reveal">01 — About</p>
+        <h2 class="hero-title reveal">I build software that feels <span class="accent">obvious</span> and treats people with care.</h2>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
             <p>
-              I'm <strong>Daniel</strong> — a third-year computer science student.
-              I build human-centered tools at the seam of design and systems: local-first apps,
-              accessible interfaces, and small models that stay on your device.
+              I'm a computer science student who cares about the part where software meets people.
+              My work sits at the seam of <strong>design and systems</strong>: local-first software,
+              accessible interfaces, and small models that run on-device.
             </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#work" data-magnetic>
-                Explore the work <span aria-hidden="true">↓</span>
-              </a>
-              <a class="btn btn-ghost" href="resume.html" data-magnetic>
-                Résumé <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-art reveal" style="--d:.18s">
-          <div class="art-frame">
-            <div class="art-clip">
-              <svg viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <defs>
-                  <pattern id="skyDots" width="26" height="26" patternUnits="userSpaceOnUse">
-                    <circle cx="2" cy="2" r="1.3" fill="#7b9268" opacity=".55"></circle>
-                  </pattern>
-                </defs>
-
-                <rect width="600" height="750" fill="#f2f098"></rect>
-                <rect width="600" height="750" fill="url(#skyDots)" opacity=".7"></rect>
-
-                <g fill="none" stroke="#7b9268" opacity=".55">
-                  <circle cx="300" cy="300" r="196" stroke-width="1" stroke-dasharray="2 10"></circle>
-                  <circle cx="300" cy="300" r="178" stroke-width="1"></circle>
-                </g>
-                <circle cx="300" cy="300" r="148" fill="#9cb687"></circle>
-                <circle cx="300" cy="300" r="148" fill="none" stroke="#7b9268" stroke-width="1.5"></circle>
-
-                <line x1="70" y1="300" x2="530" y2="300" stroke="#7b9268" stroke-width="1" opacity=".45"></line>
-
-                <g stroke="#7b9268" stroke-width="1.5" stroke-linecap="round" opacity=".7">
-                  <path d="M126 150v16M118 158h16"></path>
-                  <path d="M470 190v12M464 196h12"></path>
-                  <path d="M472 410v14M465 417h14"></path>
-                  <path d="M110 360v12M104 366h12"></path>
-                </g>
-
-                <path d="M0 520C110 455 205 552 330 498c105-45 190 12 270-28v280H0Z" fill="#9cb687"></path>
-                <path d="M0 600c130-62 235 40 365-16 100-43 165 10 235-16v182H0Z" fill="#7b9268"></path>
-                <path d="M0 694c110-54 240 18 366-28 92-33 165 14 234-9v93H0Z" fill="#536648"></path>
-
-                <g stroke="#fbf9ca" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85">
-                  <path d="M92 660c-6-40 2-64 16-92"></path>
-                  <path d="M108 568c-14 4-24 14-30 28"></path>
-                  <path d="M104 592c14-2 26 4 34 16"></path>
-                  <path d="M500 690c-2-34 8-58 24-80"></path>
-                  <path d="M524 610c-14 0-26 8-34 20"></path>
-                </g>
-                <g fill="#f9f7b8" opacity=".9">
-                  <circle cx="92" cy="653" r="3"></circle>
-                  <circle cx="502" cy="682" r="3"></circle>
-                  <circle cx="128" cy="610" r="2.5"></circle>
-                </g>
-              </svg>
-            </div>
-            <span class="art-tag">fig. 01 — a small practice</span>
+            <p>
+              Right now I'm in my third year, researching screen-reader navigation in the HCI Lab and
+              teaching data structures. I like small tools that do one thing honestly — and interfaces
+              that don't make people feel stupid.
+            </p>
           </div>
 
-          <div class="badge" aria-hidden="true">
-            <svg viewBox="0 0 160 160" role="presentation">
-              <defs>
-                <path id="badgeCircle" d="M80 22a58 58 0 1 1 0 116a58 58 0 1 1 0-116"></path>
-              </defs>
-              <g class="badge-text">
-                <text>
-                  <textPath href="#badgeCircle" startOffset="0" textLength="360" lengthAdjust="spacing">OPEN TO SUMMER 2027 INTERNSHIPS • OPEN TO SUMMER 2027 INTERNSHIPS •</textPath>
-                </text>
-              </g>
-              <g class="badge-mark" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                <line x1="80" y1="67" x2="80" y2="93"></line>
-                <line x1="67" y1="80" x2="93" y2="80"></line>
-                <line x1="70.8" y1="70.8" x2="89.2" y2="89.2"></line>
-                <line x1="89.2" y1="70.8" x2="70.8" y2="89.2"></line>
-              </g>
-              <circle cx="80" cy="80" r="3" fill="#fbf9ca"></circle>
-            </svg>
-          </div>
+          <aside class="now-card reveal" style="--d:.08s" aria-label="Currently">
+            <h3>Currently</h3>
+            <ul>
+              <li><span>B.S. Computer Science</span><span>2028</span></li>
+              <li><span>SWE Intern · Verdant Labs</span><span>2026</span></li>
+              <li><span>Researcher · HCI Lab</span><span>2025 —</span></li>
+              <li><span>TA · Data Structures</span><span>2025</span></li>
+            </ul>
+          </aside>
         </div>
-      </div>
-    </section>
 
-    <!-- ============ TICKER ============ -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <span>Human-centered AI</span><i>✳</i>
-          <span>Local-first software</span><i>✳</i>
-          <span>Design engineering</span><i>✳</i>
-          <span>Accessibility</span><i>✳</i>
-          <span>Applied ML</span><i>✳</i>
-          <span>Creative coding</span><i>✳</i>
+        <div class="facts reveal" style="--d:.12s">
+          <div class="fact"><b>4</b><span>Shipped projects</span></div>
+          <div class="fact"><b>2</b><span>Research labs</span></div>
+          <div class="fact"><b>60</b><span>Students taught</span></div>
         </div>
-        <div class="ticker-group">
-          <span>Human-centered AI</span><i>✳</i>
-          <span>Local-first software</span><i>✳</i>
-          <span>Design engineering</span><i>✳</i>
-          <span>Accessibility</span><i>✳</i>
-          <span>Applied ML</span><i>✳</i>
-          <span>Creative coding</span><i>✳</i>
-        </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- ============ WORK ============ -->
-    <section class="section" id="work" aria-labelledby="work-title">
-      <div class="container">
+      <!-- EXPERIENCE -->
+      <section id="experience" class="section">
+        <p class="eyebrow reveal">02 — Experience</p>
+        <h2 class="section-title reveal">Where I've worked</h2>
+
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="date">2026 — Present</span>
+            <article class="exp-card">
+              <h3>Software Engineering Intern <span>· Verdant Labs</span></h3>
+              <p>Built an offline-first dashboard for field researchers, cutting sync time by 40%. Designed a conflict-resolution model for low-bandwidth data collection.</p>
+              <ul class="chips"><li>TypeScript</li><li>React</li><li>IndexedDB</li><li>CRDTs</li></ul>
+            </article>
+          </li>
+
+          <li class="reveal" style="--d:.06s">
+            <span class="date">2025 — Present</span>
+            <article class="exp-card">
+              <h3>Undergraduate Researcher <span>· HCI Lab</span></h3>
+              <p>Co-authored a CHI Late-Breaking Work on screen-reader navigation of data visualizations. Built the accessible charting prototypes used in the study.</p>
+              <ul class="chips"><li>Python</li><li>D3</li><li>Accessibility</li><li>User studies</li></ul>
+            </article>
+          </li>
+
+          <li class="reveal" style="--d:.12s">
+            <span class="date">2025</span>
+            <article class="exp-card">
+              <h3>Teaching Assistant <span>· Data Structures</span></h3>
+              <p>Led weekly labs for 60 students and wrote the autograder used for assignments. Held office hours focused on debugging and asymptotic analysis.</p>
+              <ul class="chips"><li>Java</li><li>Algorithms</li><li>Teaching</li></ul>
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section">
         <div class="section-head">
-          <span class="index reveal">01</span>
-          <div class="reveal" style="--d:.05s">
-            <p class="eyebrow">Selected work</p>
-            <h2 id="work-title">Things I've<br><em>built.</em></h2>
+          <div>
+            <p class="eyebrow reveal">03 — Projects</p>
+            <h2 class="section-title reveal" style="margin-bottom:0">Selected work</h2>
           </div>
-          <p class="section-note reveal" style="--d:.1s">
-            Four projects from the last two years — shipped, tested, and occasionally held together with tape.
-          </p>
+          <a class="ghost-link reveal" href="work.html">All case studies ↗</a>
         </div>
 
-        <div class="work-list">
-          <a class="project reveal" href="work.html#fernway" aria-label="Read the Fernway case study">
-            <span class="p-index">01</span>
-            <div class="p-main">
-              <div class="p-top">
-                <h3>Fernway</h3>
-                <span class="p-year">2026</span>
-              </div>
-              <p class="p-desc">A campus navigation app that routes around stairs, construction, and crowds — with a screen-reader-first interface.</p>
-              <ul class="tags">
-                <li>Swift</li><li>MapKit</li><li>Accessibility</li>
-              </ul>
+        <div class="projects">
+          <a class="project reveal" href="work.html#fernway">
+            <div class="thumb thumb-fern" aria-hidden="true">
+              <span class="idx">01</span>
+              <span class="arrow">↗</span>
             </div>
-            <span class="p-arrow" aria-hidden="true">↗</span>
+            <div class="p-body">
+              <div class="p-top"><h3>Fernway</h3><span class="year">2026</span></div>
+              <p>Accessibility-first campus navigation that routes around stairs, construction and crowds.</p>
+              <ul class="chips"><li>Swift</li><li>MapKit</li><li>CoreLocation</li></ul>
+            </div>
           </a>
 
-          <a class="project reveal" href="work.html#lumen" aria-label="Read the Lumen case study">
-            <span class="p-index">02</span>
-            <div class="p-main">
-              <div class="p-top">
-                <h3>Lumen</h3>
-                <span class="p-year">2025</span>
-              </div>
-              <p class="p-desc">A small on-device model that learns your focus patterns from a $30 wearable and nudges you before burnout.</p>
-              <ul class="tags">
-                <li>Python</li><li>PyTorch</li><li>FastAPI</li>
-              </ul>
+          <a class="project reveal" href="work.html#lumen" style="--d:.06s">
+            <div class="thumb thumb-lumen" aria-hidden="true">
+              <span class="idx">02</span>
+              <span class="arrow">↗</span>
             </div>
-            <span class="p-arrow" aria-hidden="true">↗</span>
+            <div class="p-body">
+              <div class="p-top"><h3>Lumen</h3><span class="year">2025</span></div>
+              <p>An on-device focus model that notices burnout before you do. Nothing leaves the phone.</p>
+              <ul class="chips"><li>Python</li><li>PyTorch</li><li>FastAPI</li></ul>
+            </div>
           </a>
 
-          <a class="project reveal" href="work.html#paper-trail" aria-label="Read the Paper Trail case study">
-            <span class="p-index">03</span>
-            <div class="p-main">
-              <div class="p-top">
-                <h3>Paper Trail</h3>
-                <span class="p-year">2025</span>
-              </div>
-              <p class="p-desc">Local-first collaborative notes with CRDT sync. Works on a plane, merges when you land.</p>
-              <ul class="tags">
-                <li>TypeScript</li><li>Yjs</li><li>Svelte</li>
-              </ul>
+          <a class="project reveal" href="work.html#paper-trail" style="--d:.12s">
+            <div class="thumb thumb-paper" aria-hidden="true">
+              <span class="idx">03</span>
+              <span class="arrow">↗</span>
             </div>
-            <span class="p-arrow" aria-hidden="true">↗</span>
+            <div class="p-body">
+              <div class="p-top"><h3>Paper Trail</h3><span class="year">2025</span></div>
+              <p>Local-first collaborative notes built on CRDTs. Offline is the default, not an error state.</p>
+              <ul class="chips"><li>TypeScript</li><li>Yjs</li><li>Svelte</li></ul>
+            </div>
           </a>
 
-          <a class="project reveal" href="work.html#sprout" aria-label="Read the Sprout case study">
-            <span class="p-index">04</span>
-            <div class="p-main">
-              <div class="p-top">
-                <h3>Sprout</h3>
-                <span class="p-year">2024</span>
-              </div>
-              <p class="p-desc">A visual playground that teaches kids loops and variables by composing tiny songs.</p>
-              <ul class="tags">
-                <li>React</li><li>Web Audio</li><li>Canvas</li>
-              </ul>
+          <a class="project reveal" href="work.html#sprout" style="--d:.18s">
+            <div class="thumb thumb-sprout" aria-hidden="true">
+              <span class="idx">04</span>
+              <span class="arrow">↗</span>
             </div>
-            <span class="p-arrow" aria-hidden="true">↗</span>
+            <div class="p-body">
+              <div class="p-top"><h3>Sprout</h3><span class="year">2024</span></div>
+              <p>A visual playground that teaches loops and variables by composing tiny songs.</p>
+              <ul class="chips"><li>React</li><li>Web Audio</li><li>Canvas</li></ul>
+            </div>
           </a>
         </div>
+      </section>
 
-        <div class="work-more reveal">
-          <a href="https://github.com/danielefrem" target="_blank" rel="noopener">
-            More experiments on GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
+      <!-- TOOLBOX -->
+      <section id="toolbox" class="section">
+        <p class="eyebrow reveal">04 — Toolbox</p>
+        <h2 class="section-title reveal">What I work with</h2>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div class="about-visual reveal">
-          <figure class="specimen">
-            <div class="specimen-head">
-              <span>Specimen № 007</span>
-              <span>Pressed · 2026</span>
-            </div>
-            <div class="specimen-art">
-              <svg viewBox="0 0 400 470" role="img" aria-label="A pressed fern and small flower on gridded herbarium paper">
-                <defs>
-                  <pattern id="specimenGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M20 0H0v20" fill="none" stroke="#7b9268" stroke-width=".5" opacity=".28"></path>
-                  </pattern>
-                  <path id="fernLeaf" d="M0 0C-15-14-19-40 0-62 19-40 15-14 0 0Z" fill="#9cb687" stroke="#7b9268" stroke-width=".8"></path>
-                </defs>
-
-                <rect width="400" height="470" fill="#fdfce3"></rect>
-                <rect width="400" height="470" fill="url(#specimenGrid)"></rect>
-
-                <circle cx="322" cy="74" r="30" fill="#f2f098" stroke="#7b9268" stroke-width="1"></circle>
-                <g stroke="#7b9268" stroke-width="1" opacity=".5">
-                  <line x1="286" y1="74" x2="358" y2="74"></line>
-                  <line x1="322" y1="38" x2="322" y2="110"></line>
-                </g>
-
-                <path d="M205 420C218 345 184 250 200 105" fill="none" stroke="#7b9268" stroke-width="2"></path>
-
-                <g>
-                  <use href="#fernLeaf" transform="translate(207 392) rotate(-58) scale(.92)"></use>
-                  <use href="#fernLeaf" transform="translate(207 392) rotate(58) scale(.92)"></use>
-                  <use href="#fernLeaf" transform="translate(203 360) rotate(-58) scale(.86)"></use>
-                  <use href="#fernLeaf" transform="translate(203 360) rotate(58) scale(.86)"></use>
-                  <use href="#fernLeaf" transform="translate(197 328) rotate(-58) scale(.8)"></use>
-                  <use href="#fernLeaf" transform="translate(197 328) rotate(58) scale(.8)"></use>
-                  <use href="#fernLeaf" transform="translate(191 296) rotate(-58) scale(.74)"></use>
-                  <use href="#fernLeaf" transform="translate(191 296) rotate(58) scale(.74)"></use>
-                  <use href="#fernLeaf" transform="translate(189 264) rotate(-58) scale(.66)"></use>
-                  <use href="#fernLeaf" transform="translate(189 264) rotate(58) scale(.66)"></use>
-                  <use href="#fernLeaf" transform="translate(192 232) rotate(-58) scale(.58)"></use>
-                  <use href="#fernLeaf" transform="translate(192 232) rotate(58) scale(.58)"></use>
-                  <use href="#fernLeaf" transform="translate(197 202) rotate(-58) scale(.5)"></use>
-                  <use href="#fernLeaf" transform="translate(197 202) rotate(58) scale(.5)"></use>
-                  <use href="#fernLeaf" transform="translate(200 174) rotate(-58) scale(.42)"></use>
-                  <use href="#fernLeaf" transform="translate(200 174) rotate(58) scale(.42)"></use>
-                  <use href="#fernLeaf" transform="translate(202 148) rotate(-58) scale(.34)"></use>
-                  <use href="#fernLeaf" transform="translate(202 148) rotate(58) scale(.34)"></use>
-                  <use href="#fernLeaf" transform="translate(202 124) scale(.3)"></use>
-                </g>
-
-                <g transform="translate(312 352)">
-                  <path d="M0 8C-4 30-8 50-7 78" fill="none" stroke="#7b9268" stroke-width="1.2"></path>
-                  <g fill="#f2f098" stroke="#7b9268" stroke-width=".8">
-                    <ellipse cx="0" cy="-13" rx="6" ry="11"></ellipse>
-                    <ellipse cx="0" cy="-13" rx="6" ry="11" transform="rotate(72)"></ellipse>
-                    <ellipse cx="0" cy="-13" rx="6" ry="11" transform="rotate(144)"></ellipse>
-                    <ellipse cx="0" cy="-13" rx="6" ry="11" transform="rotate(216)"></ellipse>
-                    <ellipse cx="0" cy="-13" rx="6" ry="11" transform="rotate(288)"></ellipse>
-                  </g>
-                  <circle r="4.5" fill="#7b9268"></circle>
-                </g>
-
-                <text x="46" y="444" font-family="'JetBrains Mono', monospace" font-size="8" letter-spacing="1.6" fill="#7b9268">SPECIMEN 007 · FERN, PRESSED</text>
-                <line x1="46" y1="452" x2="354" y2="452" stroke="#7b9268" stroke-width="1" opacity=".45"></line>
-              </svg>
-            </div>
-            <figcaption>
-              <dl>
-                <div><dt>Species</dt><dd>Homo sapiens, CS</dd></div>
-                <div><dt>Habitat</dt><dd>Anywhere with Wi-Fi</dd></div>
-                <div><dt>Diet</dt><dd>Matcha &amp; merge conflicts</dd></div>
-                <div><dt>Status</dt><dd>Open to internships</dd></div>
-              </dl>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="about-copy">
-          <p class="eyebrow reveal">02 / About</p>
-          <h2 class="about-title reveal" style="--d:.05s" id="about-title">A curious<br><em>specimen.</em></h2>
-          <p class="lead reveal" style="--d:.1s">
-            I care about the half-second where software either respects you or wastes you.
-          </p>
-          <p class="reveal" style="--d:.14s">
-            I'm most at home in HCI, applied ML, and the unglamorous work of making things fast, legible,
-            and accessible. Lately I've been building local-first tools and studying how screen-reader users
-            make sense of data visualizations in the HCI lab. Off-screen, I press plants, run slowly,
-            and lose gracefully at chess.
-          </p>
-          <div class="stats reveal" style="--d:.18s">
-            <div><strong>05</strong><span>apps shipped</span></div>
-            <div><strong>02</strong><span>research labs</span></div>
-            <div><strong>600+</strong><span>GitHub stars</span></div>
-            <div><strong>∞</strong><span>cups of matcha</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ TOOLBOX ============ -->
-    <section class="section" id="toolbox" aria-labelledby="toolbox-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="index reveal">03</span>
-          <div class="reveal" style="--d:.05s">
-            <p class="eyebrow">Toolbox</p>
-            <h2 id="toolbox-title">The<br><em>kit.</em></h2>
-          </div>
-          <p class="section-note reveal" style="--d:.1s">
-            What I reach for, and what I'm currently teaching myself.
-          </p>
-        </div>
-
-        <div class="tools-grid">
-          <div class="tool-card reveal">
-            <span class="tool-num">01 — Languages</span>
+        <div class="tool-grid">
+          <div class="tool reveal">
             <h3>Languages</h3>
-            <ul>
-              <li>TypeScript</li>
-              <li>Python</li>
-              <li>Swift</li>
-              <li>Java</li>
-              <li>SQL</li>
-            </ul>
+            <ul class="chips"><li>TypeScript</li><li>Python</li><li>Swift</li><li>Java</li><li>SQL</li></ul>
           </div>
-          <div class="tool-card reveal" style="--d:.06s">
-            <span class="tool-num">02 — Frameworks</span>
-            <h3>Frameworks</h3>
-            <ul>
-              <li>React</li>
-              <li>Svelte</li>
-              <li>Next.js</li>
-              <li>PyTorch</li>
-              <li>FastAPI</li>
-            </ul>
+          <div class="tool reveal" style="--d:.06s">
+            <h3>Frameworks &amp; tools</h3>
+            <ul class="chips"><li>React</li><li>Svelte</li><li>Next.js</li><li>PyTorch</li><li>FastAPI</li><li>Postgres</li><li>Docker</li><li>Figma</li></ul>
           </div>
-          <div class="tool-card reveal" style="--d:.12s">
-            <span class="tool-num">03 — Tools</span>
-            <h3>Tools</h3>
-            <ul>
-              <li>Git</li>
-              <li>Figma</li>
-              <li>Postgres</li>
-              <li>Docker</li>
-              <li>Vercel</li>
-            </ul>
-          </div>
-          <div class="tool-card reveal" style="--d:.18s">
-            <span class="tool-num">04 — Currently</span>
-            <h3>Learning</h3>
-            <ul>
-              <li>Rust</li>
-              <li>WebGPU</li>
-              <li>Accessibility auditing</li>
-              <li>Letterpress</li>
-            </ul>
+          <div class="tool reveal" style="--d:.12s">
+            <h3>Currently learning</h3>
+            <ul class="chips"><li>Rust</li><li>WebGPU</li><li>Design systems</li></ul>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ PATH ============ -->
-    <section class="section" id="path" aria-labelledby="path-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="index reveal">04</span>
-          <div class="reveal" style="--d:.05s">
-            <p class="eyebrow">Path</p>
-            <h2 id="path-title">The path<br><em>so far.</em></h2>
-          </div>
-          <p class="section-note reveal" style="--d:.1s">
-            Internships, research, and the classes that stuck.
-          </p>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-row reveal">
-            <span class="t-year">2026</span>
-            <div>
-              <h3 class="t-role">Software Engineering Intern</h3>
-              <p class="t-org">Verdant Labs</p>
-            </div>
-            <p class="t-note">Shipped an offline-first dashboard for field researchers and cut sync time by 40%.</p>
-          </div>
-          <div class="timeline-row reveal">
-            <span class="t-year">2025</span>
-            <div>
-              <h3 class="t-role">Undergraduate Researcher</h3>
-              <p class="t-org">HCI Lab</p>
-            </div>
-            <p class="t-note">Co-authored a CHI Late-Breaking Work on screen-reader navigation of charts.</p>
-          </div>
-          <div class="timeline-row reveal">
-            <span class="t-year">2025</span>
-            <div>
-              <h3 class="t-role">Teaching Assistant</h3>
-              <p class="t-org">Data Structures</p>
-            </div>
-            <p class="t-note">Ran weekly labs for 60 students and wrote the autograder nobody hated.</p>
-          </div>
-          <div class="timeline-row reveal">
-            <span class="t-year">2024</span>
-            <div>
-              <h3 class="t-role">B.S. Computer Science</h3>
-              <p class="t-org">Computer Science Department</p>
-            </div>
-            <p class="t-note">Expected 2028. Minor in Human-Computer Interaction.</p>
+      <!-- CONTACT -->
+      <section id="contact" class="section">
+        <div class="contact-card reveal">
+          <p class="eyebrow">05 — Contact</p>
+          <h2>Let's build something <span class="accent">worth using.</span></h2>
+          <p>I'm looking for Summer 2027 internships in product engineering, HCI, or applied ML. The fastest way to reach me is email.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:hello@danielefrem.dev">hello@danielefrem.dev ↗</a>
+            <a class="btn btn-ghost" href="resume.html">Résumé</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact reveal">
-          <svg class="contact-sun" viewBox="0 0 500 500" aria-hidden="true">
-            <g fill="none" stroke="#f2f098" stroke-width="1">
-              <circle cx="250" cy="250" r="240" opacity=".5"></circle>
-              <circle cx="250" cy="250" r="190" opacity=".5"></circle>
-              <circle cx="250" cy="250" r="140" opacity=".5"></circle>
-              <circle cx="250" cy="250" r="90" opacity=".5"></circle>
-            </g>
-            <g stroke="#f2f098" stroke-width="1" opacity=".45">
-              <line x1="250" y1="0" x2="250" y2="500"></line>
-              <line x1="0" y1="250" x2="500" y2="250"></line>
-              <line x1="73" y1="73" x2="427" y2="427"></line>
-              <line x1="427" y1="73" x2="73" y2="427"></line>
-            </g>
-            <circle cx="250" cy="250" r="60" fill="#f2f098" opacity=".25"></circle>
-          </svg>
-
-          <p class="eyebrow">05 / Contact</p>
-          <h2 id="contact-title">Let's grow<br>something <em>good.</em></h2>
-          <p>
-            I'm looking for Summer 2027 internships in product engineering, HCI, or applied ML.
-            Also always up for a good side quest — especially if it involves maps, music,
-            or making the web a little more humane.
-          </p>
-
-          <a class="contact-mail" href="mailto:hello@danielefrem.dev">
-            hello@danielefrem.dev <span aria-hidden="true">↗</span>
-          </a>
-
-          <div class="contact-links">
-            <a href="https://github.com/danielefrem" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://linkedin.com/in/danielefrem" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="resume.html">Résumé ↗</a>
-            <a href="#top">Back to top ↑</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Daniel Efrem — designed and built from scratch.</p>
-      <p class="clock"><i aria-hidden="true"></i> Local time · <span id="clock">--:--</span></p>
-    </div>
-  </footer>
+        <footer class="site-footer">
+          <span>© <span id="year">2026</span> Daniel Efrem</span>
+          <span>Designed and built from scratch</span>
+        </footer>
+      </section>
+    </main>
+  </div>
 
   <script src="script.js"></script>
 </body>

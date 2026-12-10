@@ -1,8 +1,10 @@
 # Daniel Efrem — Portfolio
 
-A single-page portfolio for a computer science student, built with plain HTML, CSS, and JavaScript.
-The design uses the Color Hunt palette [`7b9268 · 9cb687 · f2f098 · fbf9ca`](https://colorhunt.co/palette/7b9268 9cb687 f2f098 fbf9ca):
-sage, moss, butter yellow, and cream, with a botanical-specimen / field-notes art direction.
+A recruiter-friendly single-page portfolio for a computer science student, built with plain HTML,
+CSS, and JavaScript. It uses a fixed left rail with a scrolling case-study column — the structure
+that makes hiring portfolios easy to scan — styled with the Color Hunt palette
+[`7b9268 · 9cb687 · f2f098 · fbf9ca`](https://colorhunt.co/palette/7b9268 9cb687 f2f098 fbf9ca):
+moss, sage, butter, and cream on a deep-forest background.
 
 ## What's inside
 

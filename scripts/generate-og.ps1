@@ -12,12 +12,16 @@ function New-Brush([string]$hex) {
     return New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml($hex))
 }
 
-$cream = "#FBF9CA"
-$butter = "#F2F098"
-$sage = "#9CB687"
-$moss = "#7B9268"
-$deep = "#536648"
-$ink = "#232A1C"
+function New-BrushA([int]$a, [int]$r, [int]$g, [int]$b) {
+    return New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($a, $r, $g, $b))
+}
+
+$bg      = "#0A1410"
+$text    = "#F7F9F1"
+$sage    = "#9CB687"
+$moss    = "#7B9268"
+$butter  = "#F2F098"
+$cream   = "#FBF9CA"
 
 $bmp = New-Object System.Drawing.Bitmap($Width, $Height)
 $g = [System.Drawing.Graphics]::FromImage($bmp)
@@ -25,97 +29,80 @@ $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
 $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
 
-$g.Clear([System.Drawing.ColorTranslator]::FromHtml($cream))
+$g.Clear([System.Drawing.ColorTranslator]::FromHtml($bg))
 
-# Subtle dotted field
-$dotBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(38, 123, 146, 104))
-for ($x = 12; $x -lt $Width; $x += 34) {
-    for ($y = 12; $y -lt $Height; $y += 34) {
-        $g.FillEllipse($dotBrush, $x, $y, 3, 3)
+# Soft color glows
+$glowSage = New-BrushA 34 156 182 135
+$glowButter = New-BrushA 16 242 240 152
+$g.FillEllipse($glowSage, 640, -260, 820, 820)
+$g.FillEllipse($glowButter, -320, 360, 700, 700)
+
+# Dot grid
+$dotBrush = New-BrushA 26 156 182 135
+for ($x = 24; $x -lt $Width; $x += 34) {
+    for ($y = 24; $y -lt $Height; $y += 34) {
+        $g.FillEllipse($dotBrush, $x, $y, 2, 2)
     }
 }
 
-# Sun
-$sunBrush = New-Brush $sage
-$g.FillEllipse($sunBrush, 740, 60, 440, 440)
-
-$ringPen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(120, 123, 146, 104)), 1.5
-$g.DrawEllipse($ringPen, 715, 35, 490, 490)
-$ringPen.DashStyle = [System.Drawing.Drawing2D.DashStyle]::Dash
-$g.DrawEllipse($ringPen, 685, 5, 550, 550)
-
-# Horizon line
-$horizonPen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(110, 123, 146, 104)), 1.5
-$g.DrawLine($horizonPen, 660, 280, 1200, 280)
-
-# Rolling hills
+# Right-side mark
 $sageBrush = New-Brush $sage
+$butterBrush = New-Brush $butter
 $mossBrush = New-Brush $moss
-$deepBrush = New-Brush $deep
 
-$hill1 = New-Object System.Drawing.Drawing2D.GraphicsPath
-$hill1.AddBezier(0, 545, 220, 492, 400, 585, 650, 540)
-$hill1.AddBezier(650, 540, 850, 505, 1030, 560, 1200, 520)
-$hill1.AddLine(1200, 630, 0, 630)
-$hill1.CloseFigure()
-$g.FillPath($sageBrush, $hill1)
+$g.FillEllipse($sageBrush, 760, 95, 400, 400)
+$g.FillEllipse($butterBrush, 900, 235, 120, 120)
 
-$hill2 = New-Object System.Drawing.Drawing2D.GraphicsPath
-$hill2.AddBezier(0, 592, 260, 540, 430, 628, 710, 585)
-$hill2.AddBezier(710, 585, 910, 555, 1060, 610, 1200, 575)
-$hill2.AddLine(1200, 630, 0, 630)
-$hill2.CloseFigure()
-$g.FillPath($mossBrush, $hill2)
+$ringPen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(110, 156, 182, 135)), 1.5
+$g.DrawEllipse($ringPen, 730, 65, 460, 460)
 
-$hill3 = New-Object System.Drawing.Drawing2D.GraphicsPath
-$hill3.AddBezier(0, 622, 300, 590, 520, 640, 760, 612)
-$hill3.AddBezier(760, 612, 960, 592, 1080, 628, 1200, 608)
-$hill3.AddLine(1200, 630, 0, 630)
-$hill3.CloseFigure()
-$g.FillPath($deepBrush, $hill3)
+$ringPen.DashStyle = [System.Drawing.Drawing2D.DashStyle]::Dash
+$g.DrawEllipse($ringPen, 690, 25, 540, 540)
+
+# Thin horizon rule
+$rulePen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(90, 233, 239, 225)), 1
+$g.DrawLine($rulePen, 80, 470, 560, 470)
 
 # Type
-$labelFont = New-Object System.Drawing.Font("Consolas", 21, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
-$smallFont = New-Object System.Drawing.Font("Consolas", 19, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
-$nameFont = New-Object System.Drawing.Font("Georgia", 138, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
-$nameItalicFont = New-Object System.Drawing.Font("Georgia", 138, [System.Drawing.FontStyle]::Italic, [System.Drawing.GraphicsUnit]::Pixel)
+$labelFont = New-Object System.Drawing.Font("Consolas", 19, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+$nameFont = New-Object System.Drawing.Font("Segoe UI", 128, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+$nameSemi = New-Object System.Drawing.Font("Segoe UI", 128, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+$smallFont = New-Object System.Drawing.Font("Consolas", 18, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
 
-$inkBrush = New-Brush $ink
-$deepBrushText = New-Brush $deep
-$softBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(185, 35, 42, 28))
+$textBrush = New-Brush $text
+$sageTextBrush = New-Brush $sage
+$butterTextBrush = New-Brush $butter
+$softBrush = New-BrushA 190 233 239 225
+$faintBrush = New-BrushA 140 154 171 147
 
-$g.DrawString("COMPUTER SCIENCE STUDENT  /  BUILDER", $labelFont, $deepBrushText, 80, 118)
-$g.DrawString("Daniel", $nameFont, $inkBrush, 70, 158)
-$g.DrawString("Efrem", $nameItalicFont, $deepBrushText, 70, 300)
+$g.DrawString("COMPUTER SCIENCE STUDENT  /  SOFTWARE ENGINEER", $labelFont, $sageTextBrush, 80, 104)
+$g.DrawString("Daniel", $nameFont, $textBrush, 72, 150)
+$g.DrawString("Efrem", $nameSemi, $sageTextBrush, 72, 288)
 
-$dividerPen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(120, 83, 102, 72)), 2
-$g.DrawLine($dividerPen, 82, 492, 560, 492)
+$g.DrawString("danielefrem.github.io", $smallFont, $softBrush, 80, 500)
+$g.DrawString("PORTFOLIO  /  2026", $smallFont, $butterTextBrush, 80, 540)
 
-$g.DrawString("PORTFOLIO  /  2026", $smallFont, $softBrush, 82, 512)
-
-# Reset smoothing state before saving
 $g.Flush()
 $bmp.Save($OutPath, [System.Drawing.Imaging.ImageFormat]::Png)
 
 $g.Dispose()
 $bmp.Dispose()
-$sunBrush.Dispose()
 $sageBrush.Dispose()
+$butterBrush.Dispose()
 $mossBrush.Dispose()
-$deepBrush.Dispose()
-$inkBrush.Dispose()
-$deepBrushText.Dispose()
+$textBrush.Dispose()
+$sageTextBrush.Dispose()
+$butterTextBrush.Dispose()
 $softBrush.Dispose()
+$faintBrush.Dispose()
+$glowSage.Dispose()
+$glowButter.Dispose()
 $dotBrush.Dispose()
 $ringPen.Dispose()
-$horizonPen.Dispose()
-$dividerPen.Dispose()
+$rulePen.Dispose()
 $labelFont.Dispose()
-$smallFont.Dispose()
 $nameFont.Dispose()
-$nameItalicFont.Dispose()
-$hill1.Dispose()
-$hill2.Dispose()
-$hill3.Dispose()
+$nameSemi.Dispose()
+$smallFont.Dispose()
 
 Write-Host "Wrote $OutPath"
