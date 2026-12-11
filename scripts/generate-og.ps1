@@ -79,7 +79,7 @@ $g.DrawString("COMPUTER SCIENCE STUDENT  /  SOFTWARE ENGINEER", $labelFont, $sag
 $g.DrawString("Daniel", $nameFont, $textBrush, 72, 150)
 $g.DrawString("Efrem", $nameSemi, $sageTextBrush, 72, 288)
 
-$g.DrawString("danielefrem.github.io", $smallFont, $softBrush, 80, 500)
+$g.DrawString("dannysudo-zoom.github.io/portfolio", $smallFont, $softBrush, 80, 500)
 $g.DrawString("PORTFOLIO  /  2026", $smallFont, $butterTextBrush, 80, 540)
 
 $g.Flush()

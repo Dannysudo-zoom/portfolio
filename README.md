@@ -16,10 +16,9 @@ moss, sage, butter, and cream on a deep-forest background.
 ├── styles.css                 # design system + layout
 ├── script.js                  # reveals, cursor, clock, marquee helpers
 ├── og-image.png               # 1200×630 social preview
-├── sitemap.xml                # homepage + résumé
+├── sitemap.xml                # homepage, work, and résumé
 ├── robots.txt                 # allows crawling, points to sitemap
-├── scripts/generate-og.ps1    # regenerate og-image.png on Windows
-└── .github/workflows/deploy.yml  # GitHub Pages deploy + sitemap URL rewrite
+└── scripts/generate-og.ps1    # regenerate og-image.png on Windows
 ```
 
 ## Preview locally
@@ -48,23 +47,23 @@ and the `Person` structured-data block.
 
 ## Deploy to GitHub Pages
 
-1. Create a repository on GitHub (for example `portfolio`) and push this folder to it.
-2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Push to `main` (or run the **Deploy to GitHub Pages** workflow manually from the Actions tab).
-4. Wait for the workflow to finish. The site is published at:
-   - `https://USERNAME.github.io/REPO/` for a project repo, or
-   - `https://USERNAME.github.io/` if the repo is named `USERNAME.github.io`.
+This repo is public and publishes straight from `main` — no build step, no Actions minutes.
 
-The workflow copies the site to `_site/`, derives the correct public URL, and rewrites the
-`https://danielefrem.github.io` placeholder in the canonical tags, Open Graph tags, JSON-LD,
-`sitemap.xml`, and `robots.txt`. So the deployed sitemap always points at the live site.
+1. Push to `main`.
+2. In the repository: **Settings → Pages → Build and deployment → Source: Deploy from a branch**.
+3. Choose branch `main` and folder `/ (root)`, then save.
+4. The site publishes at `https://dannysudo-zoom.github.io/portfolio/`.
+
+Canonical URLs, Open Graph tags, JSON-LD, `sitemap.xml`, and `robots.txt` already point at
+`https://dannysudo-zoom.github.io/portfolio/`. If you rename the repo or move to a custom domain,
+find-and-replace that base URL in `index.html`, `work.html`, `resume.html`, `sitemap.xml`,
+`robots.txt`, `README.md`, and `scripts/generate-og.ps1`, then regenerate the social image.
 
 ### Custom domain
 
 1. Add the domain in **Settings → Pages → Custom domain** and configure DNS as GitHub instructs.
-2. Add a repository **Actions variable** named `SITE_URL` with the full origin, e.g.
-   `https://danielefrem.com` (no trailing slash).
-3. Re-run the deploy workflow. Canonical URLs, sitemap, and robots.txt will use the custom domain.
+2. Replace the `https://dannysudo-zoom.github.io/portfolio` base URL in the files above.
+3. Commit the `CNAME` file GitHub creates in the repo root.
 
 ## Get it indexed by Google for “Daniel Efrem”
 
@@ -81,12 +80,9 @@ content at multiple URLs; if you switch to a custom domain, redirect the old Git
 1. Open [Google Search Console](https://search.google.com/search-console) and add a **URL prefix**
    property using the exact deployed URL.
 2. Choose **HTML tag** verification and copy only the `content="..."` value.
-3. In GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**
-   - Name: `GOOGLE_SITE_VERIFICATION`
-   - Value: the token from Search Console
-4. Re-run the **Deploy to GitHub Pages** workflow. It injects the verification meta tag into the
-   homepage.
-5. Return to Search Console and click **Verify**.
+3. Copy the full `<meta name="google-site-verification" ...>` tag into the `<head>` of
+   `index.html`.
+4. Commit and push, then return to Search Console and click **Verify**.
 
 For a custom domain, DNS verification is often easier and does not require a redeploy.
 
