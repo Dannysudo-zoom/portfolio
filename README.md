@@ -38,7 +38,7 @@ A tiny server is better than double-clicking because the fonts and links behave 
 The content is sample copy. Search for these and replace them with your real details:
 
 - `hello@danielefrem.dev`
-- `github.com/danielefrem`
+- `github.com/Dannysudo-zoom`
 - `linkedin.com/in/danielefrem`
 - Project names (`Fernway`, `Lumen`, `Paper Trail`, `Sprout`) and their links
 - Education / experience entries in `index.html` and `resume.html`
